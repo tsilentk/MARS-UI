@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAYGROUND</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+      background-color: #f4f6fa;
+    }
+
+    nav {
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(to right, #888888, #3d3d3d);
+    color: #f6f6f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 2;
+    border-bottom: 1px solid #6d6d6d;
+  }
+
+  nav .logo {
+    font-size: 40px;
+    font-weight: bold;
+    background: linear-gradient(to right, #e7e7e7, #d1d1d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    left: 20px;
+  }
+
+  nav .nav-links a {
+    margin-left: 100px;
+    text-decoration: none;
+    color: #f6f6f6;
+    font-weight: 500;
+    position: relative;
+    right: 20px;
+  }
+
+  nav .nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #d1d1d1;
+    bottom: -4px;
+    left: 0;
+    transition: width 0.3s;
+  }
+
+  nav .nav-links a:hover::after {
+    width: 100%;
+  }
+
+    .sidebar {
+      margin-top: 60px;
+      width: 300px;
+      background-color: #515151;
+      color: white;
+      padding-top: 20px;
+      overflow-y: auto;
+      flex-shrink: 0;
+    }
+
+    .sidebar button {
+      display: block;
+      width: 90%;
+      padding: 20px 10px;
+      border-radius: 5px;
+      border: 1px solid #DDDDDD;
+      background: none;
+      color: white;
+      text-align: left;
+      cursor: pointer;
+      font-size: 12px;
+      margin: 5px auto;
+    }
+
+    .sidebar button:hover,
+    .sidebar button.active {
+      background-color: #3b3b3b;
+    }
+
+    .main {
+      flex-grow: 1;
+      margin-top: 60px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      background-color: #7B7B7B;
+    }
+
+    .content {
+      flex-grow: 1;
+      display: flex;
+      height: 100%;
+    }
+
+    .agent-section {
+      width: 60%;
+      padding: 20px;
+      background: #515151;
+      border-radius: 20px;
+      margin: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .chat-code-toggle {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .toggle-btn {
+      padding: 10px 20px;
+      border-radius: 9999px;
+      background-color: #3e3e3e;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .toggle-btn.active {
+      background-color: #7B7B7B;
+    }
+
+    .chat-box,
+    .code-box {
+      display: none;
+      flex-grow: 1;
+    }
+
+    .chat-box.active,
+    .code-box.active {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-box {
+      background: #878787;
+      color: #fff;
+      padding: 10px;
+      border-radius: 10px;
+      overflow-y: auto;
+      height: 100%;
+    }
+
+    .chat-box p {
+      padding: 10px;
+    }
+
+    .chat-input {
+      display: flex;
+      position: relative;
+      top:80% ;
+    }
+
+    .chat-input input {
+      flex-grow: 1;
+      height: 50px;
+      background: #6d6d6d;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 0 15px;
+      margin-right: 10px;
+    }
+
+    .chat-input button {
+      height: 50px;
+      padding: 0 20px;
+      background: #3e3e3e;
+      border: 1px solid #aaa;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .info-section {
+      width: 35%;
+      padding: 20px;
+      background-color: #7B7B7B;
+      color: white;
+      border-radius: 12px;
+      margin: 20px 0;
+    }
+
+    .code-box .code-container {
+      background: #000;
+      color: white;
+      border-radius: 10px;
+      padding: 1em;
+      height: 100%;
+      overflow-y: auto;
+    }
+
+    .code-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .language-selector {
+      position: relative;
+      display: inline-block;
+      cursor: pointer;
+    }
+
+    .selected-lang {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .selected-lang img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .lang-options {
+      position: absolute;
+      top: 110%;
+      left: 0;
+      background: #1a1a1a;
+      border-radius: 6px;
+      padding: 5px 0;
+      display: none;
+      z-index: 10;
+      min-width: 140px;
+    }
+
+    .lang-options li {
+      list-style: none;
+      padding: 6px 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #fff;
+      transition: background 0.3s;
+    }
+
+    .lang-options li:hover {
+      background: #333;
+    }
+
+    .lang-options li img {
+      width: 20px;
+      height: 20px;
+    }
+
+    .language-selector:hover .lang-options {
+      display: block;
+    }
+
+    .copy-btn {
+      background: transparent;
+      border: 1px solid #aaa;
+      color: #fff;
+      padding: 4px 10px;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9em;
+      transition: background 0.3s;
+    }
+
+    .copy-btn:hover {
+      background: #222;
+    }
+
+    pre {
+      overflow-x: auto;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">MARS AI</div>
+    <div class="nav-links">
+        <a href="page1.html">HOME</a>
+        <a href="page2.html">PLAYGROUND</a>
+        <a href="page3.html">API</a>
+        <a href="page4.html">PRICING</a>
+    </div>
+  </nav>
+
+  <div class="sidebar">
+    <button onclick="selectAgent(0)" class="active">TALANT SOURCING</button>
+    <button onclick="selectAgent(1)">Q & A</button>
+    <button onclick="selectAgent(2)">E-MAIL AUTOMATION</button>
+    <button onclick="selectAgent(3)">INFO RETRIVER</button>
+    <button onclick="selectAgent(4)">SENTIMENT ANALYST</button>
+    <button onclick="selectAgent(5)">DATA ANALYST</button>
+    <button onclick="selectAgent(6)">DECISION SUPPORT</button>
+    <button onclick="selectAgent(7)">RESUME OPTIMIZER</button>
+  </div>
+
+  <div class="main">
+    <div class="content">
+      <div class="agent-section">
+        <div class="chat-code-toggle">
+          <span onclick="toggleView('chat')" class="toggle-btn active">Chat</span>
+          <span onclick="toggleView('code')" class="toggle-btn">Code</span>
+        </div>
+
+        <div class="chat-box active" id="chatBox">
+          <p><strong>Agent:</strong> Hello! How can I help you?</p>
+          <div class="chat-input">
+            <input type="text" placeholder="Type your message..." />
+            <button>Send</button>
+          </div>
+        </div>
+
+        <div class="code-box" id="codeBox">
+          <div class="code-container">
+            <div class="code-header">
+              <div class="language-selector">
+                <div class="selected-lang">
+                  <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" />
+                  <span>Python</span>
+                </div>
+                <ul class="lang-options">
+                  <li data-lang="Python" data-icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" /> Python
+                  </li>
+                  <li data-lang="JavaScript" data-icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JS" /> JavaScript
+                  </li>
+                  <li data-lang="C++" data-icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/cplusplus/cplusplus-original.svg" alt="C++" /> C++
+                  </li>
+                  <li data-lang="Java" data-icon="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg">
+                    <img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" /> Java
+                  </li>
+                </ul>
+              </div>
+
+              <button class="copy-btn" onclick="copyCode(this)">
+                📋 Copy
+              </button>
+            </div>
+
+            <pre><code id="codeContent">
+import requests
+
+url = "https://api.example.com/data"
+headers = {
+"Authorization": "Bearer YOUR_API_KEY",
+"Content-Type": "application/json"
+}
+
+response = requests.get(url, headers=headers)
+
+if response.status_code == 200:
+    data = response.json()
+    print("Success:", data)
+else:
+    print("Failed with status code:", response.status_code)</code></pre>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-section">
+        <h2 id="agentName">TALANT SOURCING</h2>
+        <p><strong>About:</strong> An intelligent agent designed to identify and source top-tier talent from multiple platforms and databases.</p>
+        <p><strong>Description:</strong> Description for TALANT SOURCING.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const agentNames = [
+      'TALANT SOURCING', 'Q & A ', 'E-MAIL AUTOMATION',
+      'INFO RETRIVER', 'SENTIMENT ANALYST',
+      'DATA ANALYST', 'DECISION SUPPORT', 'RESUME OPTIMIZER'
+    ];
+
+    const descriptions = [
+      'An intelligent agent designed to identify and source top-tier talent from multiple platforms and databases.',
+      'An AI-driven question-and-answer assistant trained on your organization’s knowledge base.',
+      'A smart email generator and scheduler that automates professional communication.',
+      'A contextual information extraction agent that pulls facts, data, and documents on demand.',
+      'An emotional intelligence layer that understands user tone, mood, and sentiment from text input.',
+      'A statistical and visual data interpreter for structured datasets.',
+      'A strategy-focused agent that assists in making data-driven decisions.',
+      'An AI tool for refining resumes to align with job market demands and ATS systems.'
+    ];
+
+    function selectAgent(index) {
+      document.querySelectorAll('.sidebar button').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.sidebar button')[index].classList.add('active');
+      document.getElementById('agentName').textContent = agentNames[index];
+      document.querySelector('.info-section p:nth-child(2)').innerHTML = '<strong>About:</strong> ' + descriptions[index];
+      document.querySelector('.info-section p:nth-child(3)').innerHTML = '<strong>Description:</strong> Description for ' + agentNames[index] + '.';
+    }
+
+    function toggleView(view) {
+      document.querySelectorAll('.toggle-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelector(`.toggle-btn[onclick*="${view}"]`).classList.add('active');
+      document.getElementById('chatBox').classList.toggle('active', view === 'chat');
+      document.getElementById('codeBox').classList.toggle('active', view === 'code');
+    }
+
+    function copyCode(btn) {
+      const code = document.getElementById('codeContent').innerText;
+      navigator.clipboard.writeText(code).then(() => {
+        btn.innerText = '✅ Copied';
+        setTimeout(() => btn.innerText = '📋 Copy', 1500);
+      });
+    }
+
+    document.querySelectorAll(".lang-options li").forEach(option => {
+      option.addEventListener("click", function () {
+        const lang = this.getAttribute("data-lang");
+        const icon = this.getAttribute("data-icon");
+        const selected = this.closest(".language-selector").querySelector(".selected-lang");
+        selected.querySelector("img").src = icon;
+        selected.querySelector("span").textContent = lang;
+      });
+    });
+  </script>
+</body>
+</html>

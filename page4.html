@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pricing Page</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(to bottom, #000000, #2b2b2b);
+      color: #f0f0f0;
+    }
+
+    nav {
+      height: 60px;
+      width: 100%;
+      position: fixed;
+      top: 0;
+      left: 0;
+      background: linear-gradient(to right, #888888, #3d3d3d);
+      color: #f6f6f6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      z-index: 2;
+      border-bottom: 1px solid #6d6d6d;
+    }
+
+    nav .logo {
+      font-size: 40px;
+      font-weight: bold;
+      background: linear-gradient(to right, #e7e7e7, #d1d1d1);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      position: relative;
+      left: 20px;
+    }
+
+    nav .nav-links a {
+      margin-left: 100px;
+      text-decoration: none;
+      color: #f6f6f6;
+      font-weight: 500;
+      position: relative;
+      right: 20px;
+    }
+
+    nav .nav-links a::after {
+      content: "";
+      position: absolute;
+      width: 0%;
+      height: 2px;
+      background: #d1d1d1;
+      bottom: -4px;
+      left: 0;
+      transition: width 0.3s;
+    }
+
+    nav .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .pricing-section {
+      padding: 80px 20px 40px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 5%;
+    }
+
+    .card {
+      background: #1c1c1c;
+      border: 1px solid #333;
+      border-radius: 16px;
+      width: 300px;
+      padding: 30px 25px;
+      box-shadow: 0 0 12px rgba(255, 255, 255, 0.08);
+      transition: transform 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+    }
+
+    .card h2 {
+      font-size: 22px;
+      margin-bottom: 10px;
+      color: #f4f4f4;
+    }
+
+    .price {
+      font-size: 28px;
+      font-weight: bold;
+      color: #d1d1d1;
+      margin-bottom: 20px;
+    }
+
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 20px 0;
+    }
+
+    .features li {
+      margin-bottom: 10px;
+      padding-left: 16px;
+      position: relative;
+    }
+
+    .features li::before {
+      content: '✔';
+      position: absolute;
+      left: 0;
+      color: #888;
+    }
+
+    .btn {
+      display: inline-block;
+      text-align: center;
+      width: 100%;
+      padding: 12px 0;
+      background: linear-gradient(to right, #7b7b7b, #515151);
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .btn:hover {
+      background: linear-gradient(to right, #a0a0a0, #6b6b6b);
+    }
+
+    .btn.disabled {
+      background: #333;
+      cursor: not-allowed;
+    }
+
+    .btn.disabled:hover {
+      background: #333;
+    }
+
+    @media (max-width: 1000px) {
+      .pricing-section {
+        flex-direction: column;
+        align-items: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="logo">MARS AI</div>
+    <div class="nav-links">
+        <a href="page1.html">HOME</a>
+        <a href="page2.html">PLAYGROUND</a>
+        <a href="page3.html">API</a>
+        <a href="page4.html">PRICING</a>
+    </div>
+  </nav>
+
+  <section class="pricing-section">
+    <div class="card">
+      <h2>Free</h2>
+      <div class="price">$0/mo</div>
+      <ul class="features">
+        <li>Input Tokens: 100,000/month</li>
+        <li>Output Tokens: 50,000/month</li>
+        <li>Max Requests: 100/day</li>
+        <li>Token Expiry: 30 days</li>
+        <li>Standard Support</li>
+      </ul>
+      <button class="btn disabled">Activated</button>
+    </div>
+
+    <div class="card">
+      <h2>Standard</h2>
+      <div class="price">$29/mo</div>
+      <ul class="features">
+        <li>Input Tokens: 1M/month</li>
+        <li>Output Tokens: 500K/month</li>
+        <li>Max Requests: 1,000/day</li>
+        <li>Token Expiry: 60 days</li>
+        <li>Priority Support</li>
+        <li>Remove Branding</li>
+      </ul>
+      <button class="btn">Activate</button>
+    </div>
+
+    <div class="card">
+      <h2>Enterprise</h2>
+      <div class="price">$199/mo</div>
+      <ul class="features">
+        <li>Input Tokens: Unlimited</li>
+        <li>Output Tokens: Unlimited</li>
+        <li>Max Requests: Unlimited</li>
+        <li>Token Expiry: 90 days</li>
+        <li>24/7 Priority Support</li>
+        <li>Remove Branding</li>
+        <li>Team Access</li>
+      </ul>
+      <button class="btn">Activate</button>
+    </div>
+  </section>
+</body>
+</html>

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>API Key Dashboard</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #1c1c1c;
+      color: #f6f6f6;
+      overflow: hidden;
+    }
+
+    nav {
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(to right, #888888, #3d3d3d);
+    color: #f6f6f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 2;
+    border-bottom: 1px solid #6d6d6d;
+  }
+
+  nav .logo {
+    font-size: 40px;
+    font-weight: bold;
+    background: linear-gradient(to right, #e7e7e7, #d1d1d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    left: 20px;
+  }
+
+  nav .nav-links a {
+    margin-left: 100px;
+    text-decoration: none;
+    color: #f6f6f6;
+    font-weight: 500;
+    position: relative;
+    right: 20px;
+  }
+
+  nav .nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #d1d1d1;
+    bottom: -4px;
+    left: 0;
+    transition: width 0.3s;
+  }
+
+  nav .nav-links a:hover::after {
+    width: 100%;
+  }
+
+    .container {
+      display: flex;
+      height: calc(100vh - 60px);
+    }
+
+    .sidebar {
+      width: 350px;
+      background-color: #2d2d2d;
+      padding: 20px;
+      overflow-y: auto;
+      border-right: 2px solid #3d3d3d;
+      margin-top: 5%;
+      height: 95%;
+    }
+
+    .main-content {
+      flex: 1;
+      padding: 20px;
+      background-color: #1c1c1c;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      overflow-y: auto;
+      margin-top: 5%;
+      height: 95%;
+    }
+
+    .api-key-section {
+      margin-bottom: 20px;
+    }
+
+    .api-key-section h2 {
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .generateKey-box{
+      display: flex;
+      border: 1px solid #4f4f4f;;
+      padding: 2px;
+      border-radius: 5px;
+    }
+
+    .api-key-section input {
+      width: 100%;
+      padding: 15px;
+      margin-bottom: 10px;
+      border: none;
+      border-radius: 6px;
+      background-color: transparent;
+      color: #ffffff;
+      border: none;
+      outline: none;
+    }
+
+    .api-key-section button {
+      background-color: #4f4f4f;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      border-radius: 6px;
+      padding: 10px;
+
+    }
+
+    .api-key-section ul {
+      margin-top: 15px;
+      list-style: none;
+    }
+
+    .api-key-section li {
+      padding: 10px;
+      background-color: #3d3d3d;
+      margin-bottom: 10px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+    }
+
+    .copy-btn {
+      background: none;
+      border: none;
+      color: #ffffff;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .charts-container {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: space-between;
+    }
+
+    .chart-box {
+      flex: 1 1 45%;
+      background-color: #2d2d2d;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+    }
+
+    canvas {
+      max-width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <div class="logo">MARS AI</div>
+    <div class="nav-links">
+        <a href="page1.html">HOME</a>
+        <a href="page2.html">PLAYGROUND</a>
+        <a href="page3.html">API</a>
+        <a href="page4.html">PRICING</a>
+    </div>
+  </nav>
+  <div class="container">
+    <div class="sidebar">
+      <div class="api-key-section">
+        <h2>Generate API Key</h2>
+        <div class="generateKey-box">
+          <input type="text" id="apiKeyName" placeholder="Enter name...">
+          <button onclick="generateKey()">Generate</button>
+        </div>
+        <ul id="apiKeyList"></ul>
+      </div>
+    </div>
+
+    <div class="main-content">
+      <div class="charts-container">
+        <div class="chart-box">
+          <h3>Weekly Token Usage</h3>
+          <canvas id="weeklyChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3>Monthly Token Usage</h3>
+          <canvas id="monthlyChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3>Usage by Agent</h3>
+          <canvas id="agentBarChart"></canvas>
+        </div>
+
+        <div class="chart-box">
+          <h3>Usage by Agent</h3>
+          <canvas id="agentDonutChart"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const apiKeyList = document.getElementById("apiKeyList");
+    const apiKeyName = document.getElementById("apiKeyName");
+
+    const defaultData = {
+      weekly: [120, 150, 180, 90, 200, 220, 160],
+      monthly: [400, 500, 600, 550, 620, 700, 670, 720],
+      agents: [1500, 800, 600, 950, 400, 1200, 700, 300]
+    };
+
+    let currentData = structuredClone(defaultData);
+
+    function generateKey() {
+      const name = apiKeyName.value.trim() || "Untitled";
+      const newKey = `${name}: ${Math.random().toString(36).substring(2, 15)}`;
+
+      const li = document.createElement("li");
+      li.innerHTML = `
+        <span>${name}</span>
+        <button class="copy-btn" onclick="copyKey(event, '${newKey.split(': ')[1]}')">Copy</button>
+      `;
+      li.onclick = () => loadKeyData(name);
+
+      apiKeyList.appendChild(li);
+      apiKeyName.value = "";
+    }
+
+    function copyKey(event, key) {
+      event.stopPropagation();
+      navigator.clipboard.writeText(key);
+      alert("API Key copied: " + key);
+    }
+
+    function loadKeyData(name) {
+      // Simulate data change by API key name (for demo purpose)
+      currentData = {
+        weekly: Array.from({ length: 7 }, () => Math.floor(Math.random() * 300)),
+        monthly: Array.from({ length: 8 }, () => Math.floor(Math.random() * 800)),
+        agents: Array.from({ length: 8 }, () => Math.floor(Math.random() * 1800))
+      };
+      updateCharts();
+    }
+
+    const agentLabels = [
+      'TALANT SOURCING', 'Q & A', 'E-MAIL AUTOMATION',
+      'INFO RETRIEVER', 'SENTIMENT ANALYST',
+      'DATA ANALYST', 'DECISION SUPPORT', 'RESUME OPTIMIZER'
+    ];
+
+    const colorSet = ['#6d6d6d', '#5d5d5d', '#4f4f4f', '#454545', '#3d3d3d', '#2d2d2d', '#1c1c1c', '#000000'];
+
+    const weeklyChart = new Chart("weeklyChart", {
+      type: "bar",
+      data: {
+        labels: ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"],
+        datasets: [{
+          label: "Tokens",
+          backgroundColor: "#6d6d6d",
+          data: currentData.weekly
+        }]
+      },
+      options: { responsive: true, plugins: { legend: { display: false } } }
+    });
+
+    const monthlyChart = new Chart("monthlyChart", {
+      type: "line",
+      data: {
+        labels: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug"],
+        datasets: [{
+          label: "Tokens",
+          backgroundColor: "#4f4f4f",
+          borderColor: "#ffffff",
+          data: currentData.monthly,
+          fill: false
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: '#f6f6f6' } } },
+        scales: {
+          x: { ticks: { color: '#f6f6f6' } },
+          y: { ticks: { color: '#f6f6f6' } }
+        }
+      }
+    });
+
+    const agentBarChart = new Chart("agentBarChart", {
+      type: "bar",
+      data: {
+        labels: agentLabels,
+        datasets: [{
+          label: "Tokens Used",
+          data: currentData.agents,
+          backgroundColor: colorSet
+        }]
+      },
+      options: {
+        indexAxis: 'y',
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: {
+          x: { ticks: { color: '#f6f6f6' } },
+          y: { ticks: { color: '#f6f6f6' } }
+        }
+      }
+    });
+
+    const agentDonutChart = new Chart("agentDonutChart", {
+      type: "doughnut",
+      data: {
+        labels: agentLabels,
+        datasets: [{
+          label: "Tokens Used",
+          data: currentData.agents,
+          backgroundColor: colorSet
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: { legend: { labels: { color: '#f6f6f6' } } }
+      }
+    });
+
+    function updateCharts() {
+      weeklyChart.data.datasets[0].data = currentData.weekly;
+      monthlyChart.data.datasets[0].data = currentData.monthly;
+      agentBarChart.data.datasets[0].data = currentData.agents;
+      agentDonutChart.data.datasets[0].data = currentData.agents;
+
+      weeklyChart.update();
+      monthlyChart.update();
+      agentBarChart.update();
+      agentDonutChart.update();
+    }
+  </script>
+</body>
+
+</html>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MARS - The United Agent</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    :root {
+      --black-50: #f6f6f6;
+      --black-100: #e7e7e7;
+      --black-200: #d1d1d1;
+      --black-300: #b0b0b0;
+      --black-400: #888888;
+      --black-500: #6d6d6d;
+      --black-600: #5d5d5d;
+      --black-700: #4f4f4f;
+      --black-800: #454545;
+      --black-900: #3d3d3d;
+      --black-950: #000000;
+      --gradient: linear-gradient(to right, #3d3d3d, #000000);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    a{
+        text-decoration: none;
+        color: #f6f6f6;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: var(--black-950);
+      color: var(--black-50);
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 50px;
+      background: var(--black-900);
+      position: sticky;
+      top: 0;
+      z-index: 999;
+    }
+
+    .logo {
+    font-size: 40px;
+    font-weight: bold;
+    background: linear-gradient(to right, #e7e7e7, #d1d1d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    left: 20px;
+  }
+
+
+    .auth-buttons button {
+      background: none;
+      border: 2px solid var(--black-400);
+      color: var(--black-100);
+      padding: 8px 16px;
+      margin-left: 10px;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .auth-buttons button:hover {
+      border-color: var(--black-50);
+      background: var(--black-800);
+      color: var(--black-50);
+    }
+
+    .hero {
+      padding: 100px 50px;
+      text-align: center;
+      background: var(--gradient);
+      animation: fadeIn 1s ease-in;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #e7e7e7, #6d6d6d);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: var(--black-200);
+      max-width: 700px;
+      margin: auto;
+    }
+
+/* Try Now + Loader container */
+.cta-container {
+  margin-top: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Try Now Button Styling */
+.try-now-btn {
+  background: #b0b0b0;
+  color: #000;
+  border: none;
+  padding: 18px 30px;
+  font-size: 1rem;
+  border-radius: 20px 20px 20px 0px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-weight: bold;
+  /* box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3); */
+  position: relative;
+  left: -10px;
+  top: 10px;
+}
+
+.try-now-btn:hover {
+  color: #4f4f4f;
+}
+
+.🤚 {
+  --skin-color: #b0b0b0; 
+  --tap-speed: 0.6s;
+  --tap-stagger: 0.1s;
+  position: relative;
+  width: 80px;
+  height: 60px;
+}
+
+.🤚:before {
+  content: '';
+  display: block;
+  width: 180%;
+  height: 75%;
+  position: absolute;
+  top: 70%;
+  right: 20%;
+  background-color: black;
+  border-radius: 40px 10px;
+  filter: blur(10px);
+  opacity: 0.3;
+}
+
+.🌴 {
+  display: block;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  background-color: var(--skin-color);
+  border-radius: 10px 40px;
+}
+
+.👍 {
+  position: absolute;
+  width: 120%;
+  height: 38px;
+  background-color: var(--skin-color);
+  bottom: -18%;
+  right: 1%;
+  transform-origin: calc(100% - 20px) 20px;
+  transform: rotate(-20deg);
+  border-radius: 30px 20px 20px 10px;
+  border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+  border-left: 2px solid rgba(0, 0, 0, 0.1);
+}
+
+.👍:after {
+  width: 20%;
+  height: 60%;
+  content: '';
+  background-color: rgba(255, 255, 255, 0.3);
+  position: absolute;
+  bottom: -8%;
+  left: 5px;
+  border-radius: 60% 10% 10% 30%;
+  border-right: 2px solid rgba(0, 0, 0, 0.05);
+}
+
+.👉 {
+  position: absolute;
+  width: 80%;
+  height: 35px;
+  background-color: var(--skin-color);
+  bottom: 32%;
+  right: 64%;
+  transform-origin: 100% 20px;
+  animation-duration: calc(var(--tap-speed) * 2);
+  animation-timing-function: ease-in-out;
+  animation-iteration-count: infinite;
+  transform: rotate(10deg);
+}
+
+.👉:before {
+  content: '';
+  position: absolute;
+  width: 140%;
+  height: 30px;
+  background-color: var(--skin-color);
+  bottom: 8%;
+  right: 65%;
+  transform-origin: calc(100% - 20px) 20px;
+  transform: rotate(-60deg);
+  border-radius: 20px;
+}
+
+.👉:nth-child(1) {
+  animation-delay: 0;
+  filter: brightness(70%);
+  animation-name: tap-upper-1;
+}
+
+.👉:nth-child(2) {
+  animation-delay: var(--tap-stagger);
+  filter: brightness(80%);
+  animation-name: tap-upper-2;
+}
+
+.👉:nth-child(3) {
+  animation-delay: calc(var(--tap-stagger) * 2);
+  filter: brightness(90%);
+  animation-name: tap-upper-3;
+}
+
+.👉:nth-child(4) {
+  animation-delay: calc(var(--tap-stagger) * 3);
+  filter: brightness(100%);
+  animation-name: tap-upper-4;
+}
+
+@keyframes tap-upper-1 {
+  0%, 50%, 100% {
+    transform: rotate(10deg) scale(0.4);
+  }
+  40% {
+    transform: rotate(50deg) scale(0.4);
+  }
+}
+
+@keyframes tap-upper-2 {
+  0%, 50%, 100% {
+    transform: rotate(10deg) scale(0.6);
+  }
+  40% {
+    transform: rotate(50deg) scale(0.6);
+  }
+}
+
+@keyframes tap-upper-3 {
+  0%, 50%, 100% {
+    transform: rotate(10deg) scale(0.8);
+  }
+  40% {
+    transform: rotate(50deg) scale(0.8);
+  }
+}
+
+@keyframes tap-upper-4 {
+  0%, 50%, 100% {
+    transform: rotate(10deg) scale(1);
+  }
+  40% {
+    transform: rotate(50deg) scale(1);
+  }
+}
+
+
+
+    .section {
+      padding: 60px 50px;
+      border-bottom: 1px solid var(--black-800);
+    }
+
+    .section h2 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+      background: linear-gradient(to right, #888888, #ffffff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .section-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--black-900);
+      border-radius: 12px;
+      padding: 20px;
+      transition: transform 0.3s ease, border 0.3s ease;
+      border: 2px solid var(--black-700);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border: 2px solid var(--black-500);
+    }
+
+    .card i {
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: var(--black-300);
+    }
+
+    footer {
+      padding: 30px 50px;
+      text-align: center;
+      background: var(--black-900);
+      color: var(--black-200);
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">MARS AI</div>
+    <div class="auth-buttons">
+      <button>Login</button>
+      <button>Sign Up</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>Experience the Power of AI</h1>
+    <p>8 Powerful Agents United in One — Introducing <strong>MARS</strong>, your all-in-one intelligent assistant suite.</p>
+  
+    <div class="cta-container">
+      <div class="loader 🤚">
+        <div class="👉"></div>
+        <div class="👉"></div>
+        <div class="👉"></div>
+        <div class="👉"></div>
+        <div class="🌴"></div>
+        <div class="👍"></div>
+      </div>
+      <a href="page1.html"><button class="try-now-btn">Try Now <i class="fas fa-arrow-right"></i>
+      </button></a>
+
+    </div>
+  </section>
+  
+
+  <section class="section">
+    <h2>Meet the Agents</h2>
+    <div class="section-content">
+      <div class="card"><i class="fas fa-user-tie"></i><p>Talent Sourcing</p></div>
+      <div class="card"><i class="fas fa-question-circle"></i><p>Q & A</p></div>
+      <div class="card"><i class="fas fa-envelope"></i><p>Email Automation</p></div>
+      <div class="card"><i class="fas fa-database"></i><p>Info Retriever</p></div>
+      <div class="card"><i class="fas fa-smile"></i><p>Sentiment Analyst</p></div>
+      <div class="card"><i class="fas fa-chart-line"></i><p>Data Analyst</p></div>
+      <div class="card"><i class="fas fa-brain"></i><p>Decision Support</p></div>
+      <div class="card"><i class="fas fa-file-alt"></i><p>Resume Optimizer</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Key Features</h2>
+    <div class="section-content">
+      <div class="card"><i class="fas fa-bolt"></i><p>Real-time Processing</p></div>
+      <div class="card"><i class="fas fa-lock"></i><p>Secure API</p></div>
+      <div class="card"><i class="fas fa-layer-group"></i><p>Modular Agent System</p></div>
+      <div class="card"><i class="fas fa-cogs"></i><p>Custom Workflows</p></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Pricing</h2>
+    <div class="section-content">
+      <a href="page4.html"><div class="card"><h3>Free</h3><p>Basic tools, limited access.</p></div></a>
+      <a href="page4.html"><div class="card"><h3>Pro</h3><p>All agents, priority access.</p></div></a>
+      <a href="page4.html"><div class="card"><h3>Enterprise</h3><p>Custom deployments & support.</p></div>
+      </a>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Testimonials</h2>
+    <div class="section-content">
+      <div class="card"><p>"MARS unified our entire AI workflow. Incredible experience!"</p><br>– Jane, CTO</div>
+      <div class="card"><p>"The agent synergy saved us hours daily. Highly recommend."</p><br>– Mark, DevOps Lead</div>
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 MARS AI — The United Agent Platform. All rights reserved.
+  </footer>
+</body>
+</html>

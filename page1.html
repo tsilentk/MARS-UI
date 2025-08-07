@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HOME</title>
+  <style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    background-color: #000000;
+    font-family: sans-serif;
+  }
+
+  nav {
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    background: linear-gradient(to right, #888888, #3d3d3d);
+    color: #f6f6f6;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 20px;
+    z-index: 2;
+    border-bottom: 1px solid #6d6d6d;
+  }
+
+  nav .logo {
+    font-size: 40px;
+    font-weight: bold;
+    background: linear-gradient(to right, #e7e7e7, #d1d1d1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+    left: 20px;
+  }
+
+  nav .nav-links a {
+    margin-left: 100px;
+    text-decoration: none;
+    color: #f6f6f6;
+    font-weight: 500;
+    position: relative;
+    right: 20px;
+  }
+
+  nav .nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0%;
+    height: 2px;
+    background: #d1d1d1;
+    bottom: -4px;
+    left: 0;
+    transition: width 0.3s;
+  }
+
+  nav .nav-links a:hover::after {
+    width: 100%;
+  }
+
+  #box-container {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 60px);
+    display: grid;
+    grid-template-columns: 2fr 5fr 2fr;
+    padding: 20px;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .column {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    height: 100%;
+    gap: 10px;
+  }
+
+  .small-box {
+    width: 50%;
+    height: 50%;
+    background: linear-gradient(145deg, #4f4f4f, #2a2a2a);
+    border: 2px solid #888888;
+    border-radius: 8px;
+    box-shadow: 0 0 1px #888888;
+    color: #f6f6f6;
+    display: grid;
+    place-items: center;
+    text-align: center;
+    opacity: 0;
+    transition: all 0.6s ease;
+    z-index: 1;
+    clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%);
+  }
+
+  .small-box:hover {
+    box-shadow: 0 0 15px #d1d1d1, 0 0 30px #d1d1d1, inset 0 0 5px #d1d1d1;
+    transform: scale(0.5);
+    transition: all 0.4s ease-in-out;
+    color: #e7e7e7;
+    text-shadow: 0 0 5px #ffffff, 0 0 10px #d1d1d1;
+    cursor: pointer;
+    z-index: 10;
+  }
+
+  #box-container .column:nth-child(1) .small-box {
+    transform: translateX(100px);
+  }
+
+  body.expanded #box-container .column:nth-child(1) .small-box {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  #box-container .column:nth-child(3) .small-box {
+    transform: translateX(-100px);
+  }
+
+  body.expanded #box-container .column:nth-child(3) .small-box {
+    transform: translateX(0);
+    opacity: 1;
+  }
+
+  .center-box {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #4f4f4f, #2a2a2a);
+    border: 2px solid #888888;
+    border-radius: 10px;
+    box-shadow: 0 0 2px #d1d1d1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    pointer-events: auto;
+    padding: 20px;
+    transition: all 0.2s ease;
+  }
+
+  .center-box::before {
+    content: "MARS";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 100px;
+    color: rgba(233, 233, 233, 0.06);
+    font-weight: bold;
+    z-index: 0;
+    cursor: pointer;
+  }
+
+  body:not(.expanded) .chat-area,
+  body:not(.expanded) .chat-input-area {
+    display: none;
+  }
+
+  body:not(.expanded) .center-box::before {
+    background: linear-gradient(to right, #e7e7e7, #b0b0b0);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  body:not(.expanded) .center-box {
+    height: 60%;
+    width: 50%;
+    clip-path: polygon(25% 6.7%, 75% 6.7%, 100% 50%, 75% 93.3%, 25% 93.3%, 0% 50%);
+  }
+
+  body:not(.expanded) #lineCanvas{
+    display: none;
+  }
+
+  .chat-area {
+    flex: 1;
+    overflow-y: auto;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+  }
+
+  .chat-bubble {
+    max-width: 70%;
+    padding: 10px 15px;
+    border-radius: 15px;
+    background: #1a1a1a;
+    border: 1px solid #5d5d5d;
+    color: #f6f6f6;
+    box-shadow: 0 0 5px #6d6d6d20;
+  }
+
+  .chat-bubble.user {
+    align-self: flex-end;
+    background: #3d3d3d;
+  }
+
+  .chat-input-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    z-index: 1;
+    margin-top: 10px;
+    background: #111;
+    border: 1px solid #888888;
+    border-radius: 25px;
+    padding: 20px 15px;
+    width: 100%;
+  }
+
+  .chat-input-area input {
+    flex: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #f6f6f6;
+    font-size: 16px;
+  }
+
+  .chat-input-area i {
+    font-size: 20px;
+    color: #d1d1d1;
+    cursor: pointer;
+  }
+
+  .chat-input-area i:hover {
+    color: #ffffff;
+  }
+
+  canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  #lineCanvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    z-index: 1.5;
+  }
+
+  @media (max-width: 768px) {
+    #box-container {
+      grid-template-columns: 1fr;
+      padding: 0px 0px;
+    }
+
+    #box-container .column:nth-child(1),
+    #box-container .column:nth-child(3) {
+      display: none !important;
+    }
+
+    .center-box {
+      width: 100%;
+      height: auto;
+      min-height: 100%;
+      margin: auto;
+      border-radius: 0px;
+      border: transparent;
+    }
+
+    body:not(.expanded) .center-box {
+      width: 80%;
+      min-height: 8%;
+    }
+
+    .center-box::before {
+      font-size: 60px;
+    }
+
+    body:not(.expanded) nav {
+      background: linear-gradient(to right, #888888, #3d3d3d);
+    }
+
+    nav {
+      background: #5d5d5d;
+      border: none;
+    }
+
+    nav .nav-links {
+      display: none;
+    }
+
+    nav .logo {
+      font-size: 28px;
+    }
+  }
+
+</style>
+
+
+
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet"/>
+</head>
+<body>
+  <nav>
+    <div class="logo">MARS AI</div>
+    <div class="nav-links">
+      <a href="page1.html">HOME</a>
+      <a href="page2.html">PLAYGROUND</a>
+      <a href="page3.html">API</a>
+      <a href="page4.html">PRICING</a>
+    </div>
+  </nav>
+
+  
+
+  <div id="box-container">
+    <div class="column">
+        <div class="small-box">Q & A</div>
+        <div class="small-box">TALENT <br> SOURCING</div>
+        <div class="small-box">RESUME <br> OPTIMIZER</div>
+        <div class="small-box">SENTIMENT <br> ANALYSIS</div>
+    </div>
+    <div class="column">
+      <div class="center-box" onclick="expandMars()">
+        <div class="chat-area">
+          <div class="chat-bubble">Hello! How can I help you today?</div>
+          <div class="chat-bubble user">Show me today’s tasks.</div>
+        </div>
+        <div class="chat-input-area">
+          <i class="fas fa-microphone"></i>
+          <i class="fas fa-paperclip"></i>
+          <input type="text" placeholder="Type a message..." />
+          <i class="fas fa-paper-plane"></i>
+        </div>
+      </div>
+    </div>
+    <div class="column">
+        <div class="small-box">DECISION <br> SUPPORT</div>
+        <div class="small-box">DATA <br> ANALYST</div>
+        <div class="small-box">INFO <br> RETRIEVER</div>
+        <div class="small-box">EMAIL <br> AUTOMATION</div>
+    </div>
+  </div>
+
+
+  <canvas id="hexCanvas"></canvas>
+  <canvas id="lineCanvas"></canvas>
+
+  
+
+  <script>
+    function expandMars() {
+      if (!document.body.classList.contains("expanded")) {
+        document.body.classList.add("expanded");
+      }
+    }
+
+    const canvas = document.getElementById("hexCanvas");
+    const ctx = canvas.getContext("2d");
+    let mouseX = -9999;
+    let mouseY = -9999;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    window.addEventListener("resize", resizeCanvas);
+    resizeCanvas();
+
+    document.addEventListener("mousemove", (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+    });
+
+    const radius = 30;
+    const hexHeight = Math.sqrt(3) * radius;
+    const hexWidth = 2 * radius;
+    const vertSpacing = hexHeight;
+    const horizSpacing = 0.75 * hexWidth;
+
+    function drawHex(cx, cy, glow) {
+      ctx.beginPath();
+      for (let i = 0; i < 6; i++) {
+        const angle = Math.PI / 3 * i;
+        const x_i = cx + radius * Math.cos(angle);
+        const y_i = cy + radius * Math.sin(angle);
+        if (i === 0) ctx.moveTo(x_i, y_i);
+        else ctx.lineTo(x_i, y_i);
+      }
+      ctx.closePath();
+      ctx.strokeStyle = `rgba(200, 200, 200,${glow})`;
+      ctx.lineWidth = 1.5 + glow * 2;
+      ctx.stroke();
+    }
+
+    function getDistance(x1, y1, x2, y2) {
+      return Math.hypot(x1 - x2, y1 - y2);
+    }
+
+    function drawGrid() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const offsetY = 60;
+      for (let row = 0; row < canvas.height / vertSpacing + 2; row++) {
+        for (let col = 0; col < canvas.width / horizSpacing + 2; col++) {
+          const x = col * horizSpacing;
+          const y = row * vertSpacing + ((col % 2) * vertSpacing) / 2 + offsetY;
+          const dist = getDistance(mouseX, mouseY, x, y);
+          let glow = 0.1;
+          if (dist < 200) {
+            glow = 1 - dist / 200;
+          }
+          drawHex(x, y, glow);
+        }
+      }
+      requestAnimationFrame(drawGrid);
+    }
+
+    drawGrid();
+
+
+
+
+  const lineCanvas = document.getElementById("lineCanvas");
+  const lineCtx = lineCanvas.getContext("2d");
+
+  let pulse = 0;
+  let increasing = true;
+
+  function resizeLineCanvas() {
+    lineCanvas.width = window.innerWidth;
+    lineCanvas.height = window.innerHeight;
+  }
+
+  window.addEventListener("resize", resizeLineCanvas);
+  resizeLineCanvas();
+
+  function getCenterPosition(el) {
+    const rect = el.getBoundingClientRect();
+    return {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2
+    };
+  }
+
+  function drawPlasmaLine(from, to, hovered) {
+  const opacity = hovered ? 1 : 0.15;
+  const outerColor = hovered ? `rgba(250, 250, 250, ${opacity})` : `rgba(150, 150, 150, ${opacity})`;
+
+  // Outer glow line
+  lineCtx.beginPath();
+  lineCtx.moveTo(from.x, from.y);
+  lineCtx.lineTo(to.x, to.y);
+  lineCtx.strokeStyle = outerColor;
+  lineCtx.lineWidth = hovered ? 6 + pulse : 2;
+  lineCtx.shadowColor = hovered ? "rgba(255, 255, 255, 0.9)" : "transparent";
+  lineCtx.shadowBlur = hovered ? 25 + pulse : 0;
+  lineCtx.stroke();
+
+  // Core beam gradient
+  const gradient = lineCtx.createLinearGradient(from.x, from.y, to.x, to.y);
+  gradient.addColorStop(0, hovered ? "rgba(240,240,240,1)" : "rgba(180,180,180,0.1)");
+  gradient.addColorStop(0.5, hovered ? "rgba(255,255,255,0.9)" : "rgba(255,255,255,0.05)");
+  gradient.addColorStop(1, hovered ? "rgba(240,240,240,1)" : "rgba(180,180,180,0.1)");
+
+  lineCtx.beginPath();
+  lineCtx.moveTo(from.x, from.y);
+  lineCtx.lineTo(to.x, to.y);
+  lineCtx.strokeStyle = gradient;
+  lineCtx.lineWidth = hovered ? 2.7 : 1;
+  lineCtx.shadowBlur = 0;
+  lineCtx.stroke();
+}
+
+
+  function drawConnectingLines() {
+    lineCtx.clearRect(0, 0, lineCanvas.width, lineCanvas.height);
+    const centerBox = document.querySelector(".center-box");
+    const smallBoxes = document.querySelectorAll(".small-box");
+    const centerPos = getCenterPosition(centerBox);
+
+    smallBoxes.forEach(box => {
+      const boxPos = getCenterPosition(box);
+      const isHovered = box.matches(":hover");
+      drawPlasmaLine(centerPos, boxPos, isHovered);
+    });
+
+    pulse += increasing ? 0.2 : -0.2;
+    if (pulse > 3) increasing = false;
+    if (pulse < 0) increasing = true;
+
+    requestAnimationFrame(drawConnectingLines);
+  }
+
+  drawConnectingLines();
+
+  function drawConnectingLines() {
+  // ✅ STOP if small screen
+  if (window.innerWidth <= 768) {
+    lineCtx.clearRect(0, 0, lineCanvas.width, lineCanvas.height);
+    return;
+  }
+
+  lineCtx.clearRect(0, 0, lineCanvas.width, lineCanvas.height);
+  const centerBox = document.querySelector(".center-box");
+  const smallBoxes = document.querySelectorAll(".small-box");
+  const centerPos = getCenterPosition(centerBox);
+
+  smallBoxes.forEach(box => {
+    const boxPos = getCenterPosition(box);
+    const isHovered = box.matches(":hover");
+    drawPlasmaLine(centerPos, boxPos, isHovered);
+  });
+
+  pulse += increasing ? 0.2 : -0.2;
+  if (pulse > 3) increasing = false;
+  if (pulse < 0) increasing = true;
+
+  requestAnimationFrame(drawConnectingLines);
+}
+
+</script>
+
+
+</body>
+</html>
